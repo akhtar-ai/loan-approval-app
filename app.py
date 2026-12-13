@@ -47,7 +47,7 @@ with tab1:
             proba = model.predict_proba(raw[FEATURES])[:, 1]
             out = raw.copy()
             out["Approval_Probability"] = proba.round(3)
-            out["Prediction"] = (proba >= thr).astype(int).map({1: "Yes", 0: "No"})
+            out["Prediction"] = pd.Series((proba >= thr).astype(int)).map({1: "Yes", 0: "No"})
             c1, c2, c3 = st.columns(3)
             c1.metric("Total rows", len(out))
             c2.metric("Predicted Approved", int((out.Prediction == "Yes").sum()))
