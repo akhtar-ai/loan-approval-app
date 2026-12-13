@@ -5,7 +5,10 @@ import plotly.express as px
 from model_utils import (train_all, load_data, prepare_xy, metrics_dict, FEATURES, TARGET)
 
 st.set_page_config(page_title="Loan Approval Predictor", page_icon="🏦", layout="wide")
-DATA = "data/loan_approval_data.csv"
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA = BASE_DIR / "data" / "loan_approval_data.csv"
 
 
 @st.cache_resource(show_spinner="Models train ho rahe hain...")
