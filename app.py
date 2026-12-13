@@ -8,7 +8,7 @@ st.set_page_config(page_title="Loan Approval Predictor", page_icon="🏦", layou
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA = BASE_DIR / "data" / "loan_approval_data.csv"
+DATA = BASE_DIR / "loan_approval_data.csv"
 
 
 @st.cache_resource(show_spinner="Models train ho rahe hain...")
